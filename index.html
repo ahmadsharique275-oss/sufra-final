@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sufra Food</title>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- ROYAL THEME CSS --- */
+        :root { --primary: #011f13; --gold: #ffd700; --gold-dim: #b8860b; --white: #fff; }
+        
+        body {
+            background-color: var(--primary);
+            background-image: linear-gradient(rgba(1, 31, 19, 0.95), rgba(1, 31, 19, 0.98)), url('https://www.transparenttextures.com/patterns/arabesque.png');
+            background-size: cover;
+            color: var(--white); font-family: 'Poppins', sans-serif; margin: 0; padding-bottom: 90px;
+        }
+
+        /* --- HEADER --- */
+        .app-header {
+            background: linear-gradient(180deg, #000 0%, #032b21 100%);
+            border-bottom: 3px solid var(--gold); border-radius: 0 0 30px 30px;
+            padding: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            text-align: center; position: relative; z-index: 10;
+        }
+        
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+        .dev-name { font-size: 10px; color: #666; font-weight: bold; background: rgba(0,0,0,0.4); padding: 2px 8px; border-radius: 10px; }
+        .prop-name { font-size: 11px; color: var(--gold); letter-spacing: 1px; }
+
+        /* Updated Name: SUFRA FOOD */
+        .royal-logo { 
+            font-family: 'Aref Ruqaa', serif; color: var(--gold); font-size: 42px; margin: 0; line-height: 1.1;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+        
+        .royal-tagline {
+            font-family: 'Cinzel', serif; color: #e0c080; font-size: 13px; margin: 2px 0 10px 0;
+            letter-spacing: 2px; text-transform: uppercase; display: inline-block; border-bottom: 1px solid #444; padding-bottom: 2px;
+        }
+
+        /* Address & Offer */
+        .address-line {
+            font-size: 12px; color: #ddd; margin-top: 5px; font-weight: 500;
+            display: flex; justify-content: center; align-items: center; gap: 5px;
+        }
+
+        .offer-banner {
+            background: linear-gradient(90deg, #b8860b, #ffd700, #b8860b);
+            color: #000; font-weight: bold; font-size: 12px;
+            padding: 5px 15px; border-radius: 50px;
+            margin: 10px auto; width: fit-content;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer { 0% { opacity: 0.9; } 50% { opacity: 1; transform: scale(1.02); } 100% { opacity: 0.9; } }
+
+        .info-badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 5px; }
+        .glass-badge {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid #444; color: #ccc;
+            padding: 3px 10px; border-radius: 50px; font-size: 10px;
+        }
+
+        /* --- MENU --- */
+        .container { padding: 15px; max-width: 600px; margin: 0 auto; }
+        .section-title { 
+            color: var(--gold); font-family: 'Aref Ruqaa', serif; font-size: 22px; 
+            border-bottom: 1px dashed var(--gold); margin-top: 25px; padding-bottom: 5px; 
+        }
+        
+        .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
+        .product-card { 
+            background: rgba(255,255,255,0.04); border: 1px solid #222; 
+            border-radius: 15px; overflow: hidden; position: relative;
+        }
+        .special { grid-column: span 2; background: linear-gradient(45deg, rgba(212, 175, 55, 0.1), transparent); border: 1px solid var(--gold-dim); }
+        
+        .img-box { width: 100%; height: 130px; background: #000; position: relative; } 
+        .special .img-box { height: 180px; }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .badge {
+            position: absolute; top: 0; left: 0;
+            background: var(--gold); color: #000; padding: 2px 8px; 
+            font-size: 10px; font-weight: bold; border-radius: 0 0 10px 0;
+        }
+
+        .details { padding: 10px; text-align: center; }
+        .details h3 { margin: 0; font-size: 13px; color: #eee; }
+        .price { color: var(--gold); font-size: 12px; font-weight: bold; margin: 5px 0; }
+        
+        button { 
+            background: transparent; border: 1px solid var(--gold); color: var(--gold); 
+            padding: 6px; border-radius: 6px; font-size: 10px; font-weight: bold; cursor: pointer; width: 100%; 
+        }
+        button:active { background: var(--gold); color: #000; }
+        .btn-group { display: flex; gap: 5px; }
+        
+        /* --- CART BAR --- */
+        #bottom-cart { 
+            position: fixed; bottom: 20px; left: 5%; width: 90%; 
+            background: linear-gradient(90deg, #d4af37, #f3e5ab); color: #000; 
+            padding: 12px 20px; border-radius: 50px; display: none; 
+            justify-content: space-between; align-items: center; 
+            font-weight: bold; box-shadow: 0 5px 25px rgba(0,0,0,0.8); 
+            z-index: 500; cursor: pointer; animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp { from{transform: translateY(100px);} to{transform: translateY(0);} }
+        
+        /* --- MODAL --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); display: none; align-items: flex-end; z-index: 1000; backdrop-filter: blur(8px); }
+        .modal-content { background: #1a1a1a; color: #fff; width: 100%; border-radius: 25px 25px 0 0; padding: 25px; max-height: 90vh; overflow-y: auto; border-top: 2px solid var(--gold); }
+        
+        .bill-details { background: #2a2a2a; padding: 15px; border-radius: 12px; margin-top: 15px; border: 1px solid #444; }
+        .row { display: flex; justify-content: space-between; margin: 8px 0; font-size: 14px; color: #ccc; }
+        .total-row { color: var(--gold); font-size: 18px; font-weight: bold; border-top: 1px dashed #555; padding-top: 10px; }
+        
+        textarea { 
+            width: 100%; padding: 12px; background: #2a2a2a; border: 1px solid #444; 
+            color: #fff; border-radius: 10px; margin-top: 10px; font-family: inherit; 
+        }
+        
+        .action-btn { 
+            width: 100%; padding: 12px; margin-top: 10px; border: none; 
+            border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; 
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+        .gps { background: #004d40; color: #fff; }
+        .cod { background: #333; color: #fff; border: 1px solid #555; } 
+        
+        /* QR & COPY BUTTON STYLES */
+        .qr-box { 
+            background: #fff; padding: 15px; border-radius: 15px; margin: 15px 0; 
+            display: flex; flex-direction: column; align-items: center;
+        }
+        /* Auto Generated QR Image Style */
+        .qr-box img { width: 180px; height: 180px; mix-blend-mode: multiply; }
+        
+        .qr-text { color: #333; font-size: 12px; margin-top: 5px; font-weight: bold; }
+        
+        .copy-btn { 
+            background: #444; color: #fff; border: 1px dashed #777; font-size: 13px;
+        }
+        .copy-btn:active { background: #555; }
+
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="top-bar">
+            <div class="prop-name"><i class="fas fa-crown"></i> Owner: Mohammad Rafi Ahmad</div>
+            <div class="dev-name">Dev: Sharique</div>
+        </div>
+        
+        <h1 class="royal-logo">Sufra Food</h1>
+        <div class="royal-tagline">Taste of Royalty</div>
+        
+        <div class="address-line"><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> Nosha Mor, Phulwari Sharif, Patna</div>
+        
+        <div class="offer-banner">
+            <i class="fas fa-truck"></i> Free Home Delivery Above ₹200
+        </div>
+
+        <div class="info-badges">
+            <div class="glass-badge" style="border-color: #ff4d4d; color: #ffcccc;"><i class="fas fa-bullseye"></i> 5 KM Radius</div>
+            <div class="glass-badge"><i class="fas fa-phone"></i> 90650 12801</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">🍗 Shahi Dum Biryani</h2>
+        <div class="product-grid">
+            <div class="product-card special">
+                <div class="img-box">
+                    <img src="images/biryani.jpg" onerror="this.src='https://placehold.co/600x400?text=Photo+Missing'">
+                    <span class="badge">👑 Best Seller</span>
+                </div>
+                <div class="details">
+                    <h3>Chicken Dum Biryani</h3>
+                    <p class="price">Half ₹65 | Full ₹120</p>
+                    <div class="btn-group">
+                        <button onclick="add('Chicken Biryani (Half)', 65)">ADD HALF</button>
+                        <button onclick="add('Chicken Biryani (Full)', 120)">ADD FULL</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">🍜 Chowmein Special</h2>
+        <div class="product-grid" id="chow-grid"></div>
+
+        <h2 class="section-title">🌯 Tasty Rolls</h2>
+        <div class="product-grid" id="roll-grid"></div>
+
+        <h2 class="section-title">🌶️ Chilli & Manchurian</h2>
+        <div class="product-grid" id="chilli-grid"></div>
+    </div>
+
+    <div id="bottom-cart" onclick="openModal()">
+        <span><span id="qty">0</span> Items | ₹<span id="total">0</span></span>
+        <span>Checkout <i class="fas fa-chevron-right"></i></span>
+    </div>
+
+    <div id="modal" class="modal-overlay">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 style="margin:0; font-family:'Cinzel',serif; color:var(--gold);">Your Bill</h2>
+                <span onclick="closeModal()" style="font-size:24px; cursor:pointer; color:#888;">×</span>
+            </div>
+            
+            <div id="cart-items" style="margin:15px 0; border-bottom:1px solid #333; padding-bottom:10px;"></div>
+            
+            <div class="bill-details">
+                <div class="row"><span>Item Total</span><span id="sub">0</span></div>
+                <div class="row"><span>Delivery Fee</span><span id="del" style="color:#25d366;">FREE</span></div>
+                <div class="row total-row"><span>Grand Total</span><span id="grand">0</span></div>
+            </div>
+
+            <div id="step1">
+                <p style="margin-top:15px; font-size:12px; color:#aaa;">STEP 1: DELIVERY ADDRESS</p>
+                <textarea id="addr" placeholder="House No, Road, Landmark..."></textarea>
+                <button id="gps-btn" class="action-btn gps" onclick="getGPS()">
+                    <i class="fas fa-location-arrow"></i> Confirm & Proceed
+                </button>
+            </div>
+
+            <div id="step2" style="display:none;">
+                <p style="margin-top:15px; font-size:12px; color:#aaa; text-align:center;">STEP 2: SCAN & PAY</p>
+                
+                <div class="qr-box">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi%3A%2F%2Fpay%3Fpa%3D9065012801%40ybl%26pn%3DMohammad%2BRafi%2BAhmad%26cu%3DINR" 
+                         alt="Payment QR" 
+                         style="border: 2px solid #eee; border-radius: 10px;">
+                    <p class="qr-text">Scan via PhonePe / GPay / Paytm</p>
+                </div>
+
+                <button class="action-btn copy-btn" onclick="copyNum()">
+                    <i class="fas fa-copy"></i> Copy UPI: 9065012801@ybl
+                </button>
+                
+                <p style="text-align:center; font-size:10px; color:#666; margin:10px 0;">-- OR --</p>
+
+                <button class="action-btn cod" onclick="finalizeOrder('Cash')">
+                    <i class="fas fa-money-bill-wave"></i> Cash on Delivery
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA ---
+        const products = {
+            chow: [
+                {n:"Veg Chowmein", h:30, f:60, i:"images/veg_chow.jpg"},
+                {n:"Chicken Chowmein", h:70, f:140, i:"images/chicken_chow.jpg", best:true},
+                {n:"Manchurian Chow", h:50, f:100, i:"images/manchurian_chow.jpg"},
+                {n:"Paneer Chowmein", h:70, f:140, i:"images/paneer_chow.jpg"},
+                {n:"Egg Chowmein", h:50, f:100, i:"images/egg_chow.jpg"}
+            ],
+            roll: [
+                {n:"Dbl Egg Chicken", p:70, i:"images/double_egg_chicken_roll.jpg", best:true},
+                {n:"Single Egg Roll", p:30, i:"images/single_egg_roll.jpg"},
+                {n:"Double Egg Roll", p:40, i:"images/double_egg_roll.jpg"},
+                {n:"Sgl Egg Chicken", p:60, i:"images/single_egg_chicken_roll.jpg"},
+                {n:"Chicken Roll", p:60, i:"images/chicken_roll.jpg"},
+                {n:"Dbl Egg Paneer", p:80, i:"images/double_egg_paneer_roll.jpg"},
+                {n:"Sgl Egg Paneer", p:70, i:"images/single_egg_paneer_roll.jpg"},
+                {n:"Paneer Roll", p:60, i:"images/paneer_roll.jpg"},
+                {n:"Veg Roll", p:25, i:"images/veg_roll.jpg"}
+            ],
+            chilli: [
+                {n:"Chicken Chilli", h:80, f:160, i:"images/chicken_chilli.jpg"},
+                {n:"Paneer Chilli", h:90, f:180, i:"images/paneer_chilli.jpg"},
+                {n:"Mushroom Chilli", h:90, f:180, i:"images/mushroom_chilli.jpg"},
+                {n:"Manchurian", h:40, f:80, i:"images/manchurian.jpg"}
+            ]
+        };
+
+        const makeCard = (item, isHalf) => {
+            let btn = isHalf ? 
+                `<div class="btn-group"><button onclick="add('${item.n} (H)',${item.h})">H</button><button onclick="add('${item.n} (F)',${item.f})">F</button></div>` :
+                `<button onclick="add('${item.n}',${item.p})">ADD +</button>`;
+            let price = isHalf ? `H ₹${item.h} | F ₹${item.f}` : `₹${item.p}`;
+            let badge = item.best ? '<span class="badge">👑 Best</span>' : '';
+            return `<div class="product-card ${item.best?'special':''}"><div class="img-box"><img src="${item.i}" onerror="this.src='https://placehold.co/400?text=Food'">${badge}</div><div class="details"><h3>${item.n}</h3><p class="price">${price}</p>${btn}</div></div>`;
+        };
+
+        document.getElementById('chow-grid').innerHTML = products.chow.map(x => makeCard(x, true)).join('');
+        document.getElementById('roll-grid').innerHTML = products.roll.map(x => makeCard(x, false)).join('');
+        document.getElementById('chilli-grid').innerHTML = products.chilli.map(x => makeCard(x, true)).join('');
+
+        // --- LOGIC ---
+        let cart = [], gps = "", finalAmount = 0;
+        const WA_NUMBER = "9065012801";
+        const UPI_ID = "9065012801@ybl"; // CORRECT ID
+
+        function add(n, p) { cart.push({n,p}); update(); if(navigator.vibrate) navigator.vibrate(40); }
+        function update() {
+            let tot = cart.reduce((a,b)=>a+b.p,0);
+            document.getElementById('qty').innerText = cart.length;
+            document.getElementById('total').innerText = tot;
+            document.getElementById('bottom-cart').style.display = cart.length?'flex':'none';
+            
+            document.getElementById('cart-items').innerHTML = cart.map((x,i)=>
+                `<div class="row"><span>${x.n}</span><span>₹${x.p} <i class="fas fa-times" style="color:#ff4d4d; margin-left:10px;" onclick="del(${i})"></i></span></div>`
+            ).join('');
+            
+            let fee = tot > 200 ? 0 : 29;
+            finalAmount = tot + fee;
+            document.getElementById('sub').innerText = "₹"+tot;
+            document.getElementById('del').innerText = fee ? "₹"+fee : "FREE";
+            document.getElementById('grand').innerText = "₹"+finalAmount;
+        }
+        function del(i) { cart.splice(i,1); update(); if(!cart.length) closeModal(); }
+        function openModal() { document.getElementById('modal').style.display='flex'; }
+        function closeModal() { document.getElementById('modal').style.display='none'; }
+        
+        function getGPS() {
+            if(!document.getElementById('addr').value) return alert("Please enter address first!");
+            let btn = document.getElementById('gps-btn');
+            btn.innerHTML = 'Locating...';
+            navigator.geolocation.getCurrentPosition(p=>{
+                gps = `https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`;
+                btn.style.display = 'none'; 
+                document.getElementById('step2').style.display = 'block';
+            }, ()=>{ alert("Allow Location Access!"); btn.innerHTML = 'Retry Location'; });
+        }
+
+        // Updated Copy Function for Full ID
+        function copyNum() {
+            navigator.clipboard.writeText(UPI_ID).then(() => {
+                alert("UPI ID Copied: " + UPI_ID);
+                // Optional: Open WhatsApp to confirm
+                // finalizeOrder('Paid via UPI Copy'); 
+            });
+        }
+
+        function finalizeOrder(type) {
+            let msg = `*New Order: Sufra Food*%0A------------------%0A`;
+            cart.forEach(x=> msg+=`▪️ ${x.n}: ₹${x.p}%0A`);
+            msg += `------------------%0A*TOTAL: ₹${finalAmount}* (${type})%0A*Address:* ${document.getElementById('addr').value}%0A*GPS:* ${gps}`;
+            
+            if(type.includes("Paid") || type.includes("Scanning")) {
+                msg += `%0A%0A*Please check Payment Screenshot*`;
+            }
+            window.open(`https://wa.me/91${WA_NUMBER}?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
